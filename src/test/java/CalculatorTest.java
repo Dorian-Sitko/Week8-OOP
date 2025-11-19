@@ -44,4 +44,13 @@ public class CalculatorTest {
         Exception ex = assertThrows(ArithmeticException.class, () -> calc.mult(Integer.MAX_VALUE, 1));
         assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
     }
+    @Test
+    public void testDivide_Success() {
+        assertEquals(5,calc.div(10,2));
+    }
+    @Test
+    public void testDivide_Fail() {
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.div(1, 0));
+        assertEquals("Number cannot be divided by 0", ex.getMessage());
+    }
 }
