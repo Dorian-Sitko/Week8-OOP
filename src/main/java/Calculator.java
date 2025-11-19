@@ -26,4 +26,13 @@ public class Calculator {
         int result = firstNum * secondNum;
         return firstNum * secondNum;
     }
+
+    public int div(int firstNum, int secondNum) {
+        if (firstNum == 0 || secondNum == 0 )
+        {
+            throw new ArithmeticException("Number cannot be divided by 0");
+        }
+        int result = firstNum / secondNum;
+        return result;
+    }
 }
