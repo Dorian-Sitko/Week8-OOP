@@ -14,21 +14,34 @@ public class CalculatorTest {
 
     @Test
     public void testAdd_Success() {
-        assertEquals(20,calc.add(16,4));
+        assertEquals(20, calc.add(16, 4));
 
     }
+
     @Test
     public void testAdd_Fail() {
-        Exception ex = assertThrows(ArithmeticException.class, () -> calc.add(Integer.MAX_VALUE,1));
-    assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.add(Integer.MAX_VALUE, 1));
+        assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
     }
+
     @Test
     public void testSub_Success() {
-        assertEquals(19,calc.sub(23,4));
+        assertEquals(19, calc.sub(23, 4));
     }
+
     @Test
     public void testSub_Fail() {
-        Exception ex = assertThrows(ArithmeticException.class, () -> calc.sub(Integer.MIN_VALUE,1));
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.sub(Integer.MIN_VALUE, 1));
         assertEquals("Number cannot be less than or equal to Integer.MIN_VALUE", ex.getMessage());
+    }
+
+    @Test
+    public void testMultiply_Success() {
+        assertEquals(25, calc.mult(5, 5));
+    }
+    @Test
+    public void testMultiply_Fail() {
+        Exception ex = assertThrows(ArithmeticException.class, () -> calc.mult(Integer.MAX_VALUE, 1));
+        assertEquals("Number cannot be greater than or equal to Integer.MAX_VALUE", ex.getMessage());
     }
 }
